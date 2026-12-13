@@ -1,0 +1,76 @@
+
+.navbar {
+  min-height: 75px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(20, 23, 37, 0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+}
+
+.navbar-brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: white;
+}
+
+.navbar-brand span {
+  color: #967fff;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-links a {
+  color: #aab0c2;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #a997ff;
+}
+
+.navbar-links button {
+  padding: 10px 20px;
+  color: white;
+  background: #8065ff;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.navbar-links button:hover {
+  background: #6b4cf0;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 15px 4%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navbar-links {
+    gap: 15px;
+  }
+
+  .navbar-links a {
+    font-size: 12px;
+  }
+
+  .navbar-links button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

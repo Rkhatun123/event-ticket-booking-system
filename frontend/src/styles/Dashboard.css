@@ -1,0 +1,201 @@
+
+.dashboard {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 55px 0 80px;
+  color: #f4f4fa;
+}
+
+.dashboard > h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.dashboard > h1::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  margin-top: 15px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #8065ff, #35c9ff);
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  padding: 22px;
+  margin: 30px 0 35px;
+  background: rgba(25, 29, 47, 0.85);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+}
+
+.search-form input,
+.search-form select {
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9px;
+  background: #111626;
+  color: #f4f4fa;
+  font-size: 14px;
+}
+
+.search-form input::placeholder {
+  color: #858ba1;
+}
+
+.search-form input:focus,
+.search-form select:focus {
+  border-color: #8065ff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(128,101,255,0.13);
+}
+
+.search-form button {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 9px;
+  background: #8065ff;
+  color: white;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.search-form button:hover {
+  background: #6b4cf0;
+  transform: translateY(-2px);
+}
+
+.search-form button[type="button"] {
+  background: #292f43;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.search-form button[type="button"]:hover {
+  background: #383f56;
+}
+
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.event-card {
+  position: relative;
+  padding: 25px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #1b2032, #131827);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(128,101,255,0.65);
+}
+
+.event-card h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.event-card p {
+  color: #aab0c2;
+  font-size: 14px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.event-card p:last-of-type {
+  color: #b7a7ff;
+  font-weight: 600;
+}
+
+.event-card label {
+  display: block;
+  margin: 20px 0 9px;
+  color: #d7d9e5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.event-card input {
+  height: 44px;
+  margin-bottom: 14px;
+  background: #101525;
+  color: white;
+}
+
+.event-card button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #8065ff, #6250df);
+  color: white;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.event-card button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(128,101,255,0.25);
+}
+
+.event-card button:disabled {
+  background: #34394b;
+}
+
+.dashboard > p,
+.dashboard > h2 {
+  color: #aab0c2;
+  margin-top: 25px;
+}
+
+.dashboard .error-message {
+  color: #ff647c;
+  padding: 15px;
+  background: rgba(255,100,124,0.08);
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .event-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding-top: 35px;
+  }
+
+  .search-form,
+  .event-list {
+    grid-template-columns: 1fr;
+  }
+
+  .search-form {
+    padding: 15px;
+  }
+
+  .event-card {
+    padding: 20px;
+  }
+}

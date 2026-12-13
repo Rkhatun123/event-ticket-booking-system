@@ -1,0 +1,234 @@
+
+.admin-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 24px 70px;
+  color: #f4f2ff;
+}
+
+.admin-heading {
+  margin-bottom: 35px;
+}
+
+.admin-eyebrow {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.admin-heading h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  margin: 10px 0;
+}
+
+.admin-heading > p:last-child {
+  color: #a5a0bb;
+}
+
+.admin-form-card {
+  background: linear-gradient(145deg, #211d38, #181529);
+  border: 1px solid #38304f;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 45px;
+}
+
+.admin-form-card h2,
+.admin-section-heading h2 {
+  margin: 0 0 22px;
+  font-size: 22px;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-form input,
+.admin-form select,
+.add-seats-control input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #403957;
+  border-radius: 10px;
+  background: #151226;
+  color: #f4f2ff;
+  font: inherit;
+  outline: none;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.add-seats-control input:focus {
+  border-color: #a78bfa;
+}
+
+.admin-form input::placeholder,
+.add-seats-control input::placeholder {
+  color: #89839e;
+}
+
+.admin-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+}
+
+.admin-form-actions button,
+.admin-event-actions button {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  background: linear-gradient(135deg, #8b5cf6, #6d45d6);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-form-actions button:hover,
+.admin-event-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.admin-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-form-actions .cancel-edit-btn {
+  background: #38334b;
+}
+
+.admin-message {
+  color: #c4b5fd;
+  margin: 18px 0 0;
+}
+
+.admin-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-section-heading h2 {
+  margin: 0;
+}
+
+.admin-section-heading span,
+.admin-category {
+  background: #30264c;
+  color: #c4b5fd;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.admin-empty {
+  color: #aaa3bd;
+  padding: 25px;
+  background: #1c1930;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.admin-events-list {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-event-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 23px;
+  border: 1px solid #38304f;
+  border-radius: 15px;
+  background: #1e1a31;
+}
+
+.admin-event-info h3 {
+  font-size: 19px;
+  margin: 14px 0 8px;
+}
+
+.admin-event-info p {
+  color: #aaa3bd;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.admin-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.admin-event-actions .delete-event-btn {
+  background: #a33b55;
+}
+
+.add-seats-control {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 240px;
+}
+
+.add-seats-control input {
+  width: 85px;
+}
+
+.add-seats-control button {
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .admin-page {
+    padding: 30px 16px 50px;
+  }
+
+  .admin-form-card {
+    padding: 20px;
+  }
+
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-event-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-event-actions {
+    justify-content: flex-start;
+  }
+
+  .add-seats-control {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-form-actions {
+    flex-direction: column;
+  }
+
+  .admin-form-actions button {
+    width: 100%;
+  }
+
+  .admin-section-heading h2 {
+    font-size: 18px;
+  }
+}
