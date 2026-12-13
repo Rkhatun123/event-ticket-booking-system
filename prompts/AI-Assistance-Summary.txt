@@ -1,0 +1,373 @@
+
+@'
+# EventEase – AI Assistance and Development Documentation
+
+## 1. Project Introduction
+
+Project Name: EventEase – Event Ticket Booking System
+
+EventEase is a full-stack web application developed using the MERN stack. The purpose of this project is to provide an online platform where users can explore upcoming events, book tickets, manage their reservations, and cancel bookings.
+
+The application also provides administrative functionality. Admin users can create new events, update event details, delete events, and add available seats.
+
+AI tools were used throughout the development process as a coding and learning assistant. They helped with understanding requirements, implementation guidance, debugging, testing, frontend development, backend development, and project documentation.
+
+## 2. Understanding the Project Requirements
+
+The initial development discussions focused on understanding the Event Ticket Booking System assessment requirements.
+
+The main requirements included:
+
+- User registration and login.
+- Secure authentication using JWT.
+- Event listing and event details.
+- Event searching and filtering.
+- Admin-only event management.
+- Ticket booking.
+- Viewing personal bookings.
+- Booking cancellation.
+- Seat availability management.
+- Backend API testing.
+- Frontend and backend integration.
+- README documentation.
+- Git and GitHub submission.
+
+AI assistance was used to break the requirements into smaller development tasks and understand how the different application modules should work together.
+
+## 3. Backend Development
+
+The backend was developed using Node.js, Express.js, MongoDB, and Mongoose.
+
+AI assistance was used to understand backend architecture and implement the required functionality.
+
+### 3.1 Server and Application Setup
+
+The backend application was organized into separate folders for:
+
+- Models
+- Controllers
+- Routes
+- Middleware
+- Tests
+- Configuration
+
+The Express application and server entry points were configured separately.
+
+MongoDB connection was configured through environment variables.
+
+### 3.2 User Authentication
+
+The authentication module supports:
+
+- User registration.
+- User login.
+- Password hashing.
+- JWT token generation.
+- Protected API routes.
+- Retrieving the currently authenticated user.
+
+AI assistance helped understand how authentication works and how JWT middleware protects private endpoints.
+
+### 3.3 Authorization and Admin Middleware
+
+The application supports two user roles:
+
+- user
+- admin
+
+Normal registration assigns the user role by default.
+
+Admin middleware checks whether an authenticated user has administrative permissions before allowing access to protected event-management operations.
+
+The admin role was configured for the administrator account through the database during development.
+
+### 3.4 Event Management
+
+The event module supports:
+
+- Creating events.
+- Retrieving upcoming events.
+- Retrieving an individual event.
+- Searching and filtering events.
+- Updating event information.
+- Deleting events.
+- Adding available seats.
+
+The event model stores event information such as event name, event code, category, venue, date, ticket price, and available seats.
+
+Unique event codes and input validation help maintain data consistency.
+
+### 3.5 Booking Management
+
+The booking module supports:
+
+- Booking event tickets.
+- Retrieving the logged-in user's bookings.
+- Cancelling bookings.
+- Updating available seats after cancellation.
+- Adding seats through administrative operations.
+
+AI assistance helped understand the booking workflow and the importance of validating ticket quantities and seat availability.
+
+### 3.6 Booking Business Rules
+
+The following business rules were implemented:
+
+- Ticket quantity must be at least one.
+- Users cannot book more tickets than the available seats.
+- Past events cannot be booked.
+- Users can access and cancel only their own bookings.
+- Cancelled bookings restore the available seats.
+- A booking cannot be cancelled twice.
+- Event seat availability is updated during booking.
+
+These rules help prevent invalid bookings and maintain consistency between events and reservations.
+
+## 4. Backend Testing and TDD
+
+Testing was an important part of the project.
+
+Jest and Supertest were used to test backend APIs.
+
+AI assistance helped understand test structure, write test cases, identify errors, and debug failed tests.
+
+The backend test files include:
+
+- app.test.js
+- auth.test.js
+- event.test.js
+- booking.test.js
+
+The test coverage includes application setup, authentication, event operations, and booking operations.
+
+### Recorded Test Results
+
+Test Suites: 4 passed
+
+Tests: 23 passed
+
+Snapshots: 0
+
+The final recorded test execution completed successfully.
+
+Note: Passing tests demonstrate that the implemented test cases passed. The complete Red-Green-Refactor history should be documented separately if required by the assessment.
+
+## 5. Frontend Development
+
+The frontend was developed using React and Vite.
+
+React Router was used for navigation, Axios was used for API communication, and CSS was used for styling.
+
+AI assistance helped with component structure, page implementation, API integration, debugging, and improving the user interface.
+
+### 5.1 Authentication Pages
+
+The frontend includes:
+
+- Login page.
+- Registration page.
+
+Users can register and log in using their credentials.
+
+Authentication tokens are handled by the frontend API service.
+
+### 5.2 Event Dashboard
+
+The dashboard allows users to:
+
+- Browse available events.
+- Search events.
+- Apply available filters.
+- View event information.
+- Select the number of tickets.
+- Book tickets.
+
+The dashboard communicates with the backend event and booking APIs.
+
+### 5.3 My Bookings
+
+The My Bookings page allows logged-in users to:
+
+- View their bookings.
+- Check booking information.
+- View booking status.
+- Cancel eligible bookings.
+
+### 5.4 Admin Dashboard
+
+The Admin Dashboard provides event-management functionality.
+
+Authorized administrators can:
+
+- Create events.
+- Edit existing events.
+- Delete events.
+- Add available seats.
+
+The backend independently verifies admin authorization.
+
+### 5.5 UI Improvements
+
+AI assistance was also used to improve the frontend design.
+
+The development discussions covered:
+
+- Page layouts.
+- Navigation.
+- Form styling.
+- Dashboard presentation.
+- Event cards.
+- Buttons and input fields.
+- Responsive styling.
+- Consistent visual appearance.
+
+The frontend was manually checked during development.
+
+## 6. Frontend and Backend Integration
+
+The frontend communicates with the backend through REST APIs.
+
+Axios is used for HTTP requests.
+
+The frontend API service manages the backend base URL and authentication token.
+
+The integration process included testing:
+
+- Registration and login.
+- Event listing.
+- Event creation.
+- Event updates.
+- Event deletion.
+- Ticket booking.
+- Viewing bookings.
+- Booking cancellation.
+- Seat restoration.
+- Admin operations.
+
+CORS configuration was also addressed to allow communication between the frontend development server and backend server.
+
+## 7. Debugging and Problem Solving
+
+AI assistance was used to understand and troubleshoot development errors.
+
+The debugging discussions included:
+
+- MongoDB connection configuration.
+- Test database configuration.
+- Authentication problems.
+- JWT middleware.
+- Admin authorization.
+- API request and response handling.
+- Frontend and backend communication.
+- Event management errors.
+- Booking validation.
+- Ticket availability updates.
+- Production build verification.
+
+Errors were investigated and fixes were tested during development.
+
+## 8. Environment Configuration and Security
+
+Environment variables were used for sensitive backend configuration.
+
+The backend environment configuration includes:
+
+- PORT
+- MONGODB_URI
+- MONGODB_TEST_URI
+- JWT_SECRET
+
+A backend .env.example file was created to document the required configuration without exposing actual credentials.
+
+A root .gitignore file was also created to exclude:
+
+- Environment files.
+- Node modules.
+- Generated build files.
+- Log files.
+- Other unnecessary local files.
+
+Actual database credentials and JWT secrets must not be committed to GitHub.
+
+## 9. Project Documentation
+
+AI assistance was used to prepare the README.md documentation.
+
+The README contains:
+
+- Project introduction.
+- Features.
+- User functionality.
+- Admin functionality.
+- Booking rules.
+- Technology stack.
+- Project structure.
+- Installation instructions.
+- Environment configuration.
+- API endpoint documentation.
+- Testing instructions.
+- Security information.
+- AI usage disclosure.
+
+The GitHub repository URL was also added to the README.
+
+## 10. Git and GitHub
+
+Git was used for version control.
+
+The project was initialized as a Git repository and the source files were added and committed.
+
+The main project commit was created with the message:
+
+feat: add EventEase event ticket booking system
+
+The README update was committed separately.
+
+The GitHub repository was created and connected to the local project.
+
+Repository:
+
+https://github.com/Rkhatun123/event-ticket-booking-system
+
+The main branch was pushed successfully to GitHub.
+
+## 11. Final Verification
+
+The following results were recorded during development:
+
+- Backend server started successfully.
+- MongoDB connection succeeded.
+- Authentication APIs were tested.
+- Event-management functionality was tested.
+- Booking functionality was tested.
+- Booking cancellation was tested.
+- Seat restoration was tested.
+- Admin event-management functionality was tested.
+- Four backend test suites passed.
+- Twenty-three backend tests passed.
+- Frontend production build completed successfully.
+- Project source code was pushed to GitHub.
+
+## 12. AI Usage Disclosure
+
+AI tools were used as development assistance throughout the EventEase project.
+
+The main areas of assistance included:
+
+1. Understanding assessment requirements.
+2. Planning backend architecture.
+3. Understanding Express.js and MongoDB implementation.
+4. Authentication and authorization guidance.
+5. Event and booking functionality.
+6. Test case development and debugging.
+7. React frontend development.
+8. API integration.
+9. UI improvements.
+10. Error troubleshooting.
+11. Git and GitHub guidance.
+12. README preparation.
+
+AI-generated suggestions and code were reviewed, implemented, and tested during development.
+
+This documentation is an AI assistance summary. It is not a verbatim transcript of the original conversations.
+'@ | Set-Content -Path "prompts/AI-Assistance-Summary.txt" -Encoding utf8
